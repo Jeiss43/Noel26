@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier de Noël — Productions Artisanales 100 % Bio</title>
+  <meta name="description" content="Quatre créations culinaires de Noël faites maison, 100 % biologiques, sans huile de palme ni ingrédient louche.">
+  <meta name="theme-color" content="#0c0f14">
+  <meta property="og:title" content="Atelier de Noël — Productions Artisanales">
+  <meta property="og:description" content="100 % fait maison • 100 % Bio • Garanti sans huile de palme ni ingrédient louche.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0f14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23d4af37' stroke-opacity='0.6' stroke-width='1.5'/%3E%3Cpath d='M32 10l8 12h-5l9 13h-6l10 14H16l10-14h-6l9-13h-5z' fill='%232d6b53' stroke='%23d4af37' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='10' r='3' fill='%23f0d377'/%3E%3Crect x='29' y='49' width='6' height='6' rx='1' fill='%23d4af37'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#collection">Aller aux préparations</a>
+
+  <!-- Fond ambiant festif (GPU-only : transform + opacity) -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--gold"></div>
+    <div class="ambient-glow ambient-glow--pine"></div>
+    <div class="ambient-glow ambient-glow--burgundy"></div>
+
+    <!-- Flocons de Noël & poussière dorée dérivants -->
+    <div class="snowfall">
+      <span class="flake">❄</span>
+      <span class="flake flake--gold">✦</span>
+      <span class="flake">❄</span>
+      <span class="flake flake--sm">•</span>
+      <span class="flake">❅</span>
+      <span class="flake flake--gold">✦</span>
+      <span class="flake flake--sm">❄</span>
+      <span class="flake">❅</span>
+      <span class="flake flake--sm">•</span>
+      <span class="flake">❄</span>
+      <span class="flake flake--gold">✦</span>
+      <span class="flake">❅</span>
+      <span class="flake flake--sm">❄</span>
+      <span class="flake flake--gold">✦</span>
+    </div>
+  </div>
+
+  <!-- Bandeau 100 % BIO très visible avec houx festif -->
+  <div class="bio-banner" role="region" aria-label="Engagement qualité biologique">
+    <div class="bio-banner__inner">
+      <svg class="bio-banner__holly" viewBox="0 0 36 22" width="30" height="18" fill="none" aria-hidden="true">
+        <path d="M16 12C11 6 5 5 2 8c3 3 3 6 1 9 5-1 9-2 13-5z" fill="#2c6f55" stroke="#62b492" stroke-width="0.9"/>
+        <path d="M20 12c5-6 11-7 14-4-3 3-3 6-1 9-5-1-9-2-13-5z" fill="#2c6f55" stroke="#62b492" stroke-width="0.9"/>
+        <circle cx="18" cy="12" r="2.6" fill="#c9364a"/>
+        <circle cx="15.3" cy="15.3" r="2.3" fill="#b32a3d"/>
+        <circle cx="20.7" cy="15.3" r="2.3" fill="#d94458"/>
+      </svg>
+
+      <p class="bio-banner__text">
+        <strong>100&nbsp;% BIO</strong>
+        <span class="bio-banner__sep" aria-hidden="true">—</span>
+        Chaque ingrédient est certifié biologique
+      </p>
+
+      <span class="bio-banner__seal" aria-hidden="true">AB • Maison</span>
+
+      <svg class="bio-banner__holly bio-banner__holly--right" viewBox="0 0 36 22" width="30" height="18" fill="none" aria-hidden="true">
+        <path d="M16 12C11 6 5 5 2 8c3 3 3 6 1 9 5-1 9-2 13-5z" fill="#2c6f55" stroke="#62b492" stroke-width="0.9"/>
+        <path d="M20 12c5-6 11-7 14-4-3 3-3 6-1 9-5-1-9-2-13-5z" fill="#2c6f55" stroke="#62b492" stroke-width="0.9"/>
+        <circle cx="18" cy="12" r="2.6" fill="#c9364a"/>
+        <circle cx="15.3" cy="15.3" r="2.3" fill="#b32a3d"/>
+        <circle cx="20.7" cy="15.3" r="2.3" fill="#d94458"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Guirlande lumineuse de Noël sous le bandeau -->
+  <div class="garland" aria-hidden="true">
+    <svg class="garland__svg" viewBox="0 0 1200 58" preserveAspectRatio="xMidYMin slice" fill="none">
+      <!-- Fil doré festonné -->
+      <path d="M0 10 Q150 48 300 10 Q450 48 600 10 Q750 48 900 10 Q1050 48 1200 10" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.4"/>
+      <path d="M0 14 Q150 52 300 14 Q450 52 600 14 Q750 52 900 14 Q1050 52 1200 14" stroke="#2c6f55" stroke-opacity="0.55" stroke-width="2.2" stroke-dasharray="3 6"/>
+
+      <!-- Ampoules lumineuses colorées -->
+      <g class="bulb bulb--gold" transform="translate(75,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#f3d471"/></g>
+      <g class="bulb bulb--red" transform="translate(150,31)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5.4" fill="#d94358"/></g>
+      <g class="bulb bulb--pine" transform="translate(225,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#46b689"/></g>
+      <g class="bulb bulb--gold" transform="translate(300,12)"><rect x="-2.5" y="-4" width="5" height="4" fill="#d4af37"/><circle cy="5" r="4.6" fill="#f8e6a0"/></g>
+
+      <g class="bulb bulb--red" transform="translate(375,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#d94358"/></g>
+      <g class="bulb bulb--gold" transform="translate(450,31)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5.4" fill="#f3d471"/></g>
+      <g class="bulb bulb--pine" transform="translate(525,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#46b689"/></g>
+      <g class="bulb bulb--red" transform="translate(600,12)"><rect x="-2.5" y="-4" width="5" height="4" fill="#d4af37"/><circle cy="5" r="4.6" fill="#e65b6e"/></g>
+
+      <g class="bulb bulb--pine" transform="translate(675,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#46b689"/></g>
+      <g class="bulb bulb--gold" transform="translate(750,31)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5.4" fill="#f3d471"/></g>
+      <g class="bulb bulb--red" transform="translate(825,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#d94358"/></g>
+      <g class="bulb bulb--gold" transform="translate(900,12)"><rect x="-2.5" y="-4" width="5" height="4" fill="#d4af37"/><circle cy="5" r="4.6" fill="#f8e6a0"/></g>
+
+      <g class="bulb bulb--red" transform="translate(975,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#d94358"/></g>
+      <g class="bulb bulb--pine" transform="translate(1050,31)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5.4" fill="#46b689"/></g>
+      <g class="bulb bulb--gold" transform="translate(1125,26)"><rect x="-2.5" y="-5" width="5" height="4" fill="#d4af37"/><circle cy="4" r="5" fill="#f3d471"/></g>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+    <!-- Hero festif avec boules suspendues et couronne de Noël -->
+    <header class="hero">
+      <!-- Boules de Noël suspendues (tablette / desktop) -->
+      <div class="hero-ornament hero-ornament--left" aria-hidden="true">
+        <svg viewBox="0 0 80 156" width="68" height="132" fill="none">
+          <line x1="28" y1="0" x2="28" y2="82" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1"/>
+          <rect x="23" y="81" width="10" height="6" rx="1.5" fill="#d4af37"/>
+          <circle cx="28" cy="107" r="21" fill="url(#orn-red)" stroke="#e8cd72" stroke-opacity="0.45" stroke-width="1"/>
+          <path d="M10 107c6 5 30 5 36 0" stroke="#f3d471" stroke-opacity="0.55" stroke-width="1.2"/>
+          <circle cx="20" cy="99" r="3" fill="#fff" fill-opacity="0.22"/>
+          <path d="M28 96l1.3 4 4.2 1.3-4.2 1.3-1.3 4-1.3-4-4.2-1.3 4.2-1.3z" fill="#f6df8f" fill-opacity="0.8"/>
+
+          <line x1="58" y1="0" x2="58" y2="54" stroke="#d4af37" stroke-opacity="0.4" stroke-width="1"/>
+          <rect x="54" y="53" width="8" height="5" rx="1" fill="#d4af37"/>
+          <circle cx="58" cy="72" r="14" fill="url(#orn-gold)" stroke="#fff4cc" stroke-opacity="0.4" stroke-width="0.9"/>
+          <circle cx="53" cy="67" r="2.2" fill="#fff" fill-opacity="0.32"/>
+
+          <defs>
+            <radialGradient id="orn-red" cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#c9364a"/>
+              <stop offset="65%" stop-color="#751c2d"/>
+              <stop offset="100%" stop-color="#3c0c15"/>
+            </radialGradient>
+            <radialGradient id="orn-gold" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f6df8f"/>
+              <stop offset="55%" stop-color="#c89e2e"/>
+              <stop offset="100%" stop-color="#6b4e11"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="hero-ornament hero-ornament--right" aria-hidden="true">
+        <svg viewBox="0 0 80 156" width="68" height="132" fill="none">
+          <line x1="22" y1="0" x2="22" y2="54" stroke="#d4af37" stroke-opacity="0.4" stroke-width="1"/>
+          <rect x="18" y="53" width="8" height="5" rx="1" fill="#d4af37"/>
+          <circle cx="22" cy="72" r="14" fill="url(#orn-pine)" stroke="#8bd4b5" stroke-opacity="0.4" stroke-width="0.9"/>
+          <circle cx="17" cy="67" r="2.2" fill="#fff" fill-opacity="0.28"/>
+
+          <line x1="52" y1="0" x2="52" y2="82" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1"/>
+          <rect x="47" y="81" width="10" height="6" rx="1.5" fill="#d4af37"/>
+          <circle cx="52" cy="107" r="21" fill="url(#orn-gold-lg)" stroke="#fff4cc" stroke-opacity="0.45" stroke-width="1"/>
+          <path d="M52 94v26M39 107h26M43 98l18 18M61 98L43 116" stroke="#fff4cc" stroke-opacity="0.42" stroke-width="1"/>
+          <circle cx="44" cy="98" r="3" fill="#fff" fill-opacity="0.26"/>
+
+          <defs>
+            <radialGradient id="orn-pine" cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#3f9977"/>
+              <stop offset="65%" stop-color="#1d513e"/>
+              <stop offset="100%" stop-color="#0d281f"/>
+            </radialGradient>
+            <radialGradient id="orn-gold-lg" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fae8a4"/>
+              <stop offset="55%" stop-color="#c89e2e"/>
+              <stop offset="100%" stop-color="#6b4e11"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Étoile de Bethléem + couronne discrète au-dessus du titre -->
+      <div class="hero__crest" aria-hidden="true">
+        <svg viewBox="0 0 120 44" width="108" height="40" fill="none">
+          <path d="M18 28c14-12 24-12 34-4" stroke="#2f7559" stroke-width="2" stroke-linecap="round"/>
+          <path d="M102 28c-14-12-24-12-34-4" stroke="#2f7559" stroke-width="2" stroke-linecap="round"/>
+          <path d="M26 22l-4-6M36 19l-2-7M94 22l4-6M84 19l2-7" stroke="#459a77" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M60 3l3.2 11.4L75 18l-11.8 3.6L60 33l-3.2-11.4L45 18l11.8-3.6L60 3z" fill="#e8cd72" fill-opacity="0.92"/>
+          <circle cx="60" cy="18" r="2.2" fill="#fff7da"/>
+          <circle cx="48" cy="28" r="2.4" fill="#c9364a"/>
+          <circle cx="52.5" cy="30.5" r="2" fill="#d94a5e"/>
+          <circle cx="72" cy="28" r="2.4" fill="#c9364a"/>
+          <circle cx="67.5" cy="30.5" r="2" fill="#d94a5e"/>
+        </svg>
+      </div>
+
+      <p class="hero__eyebrow">
+        <span aria-hidden="true">❄</span>
+        Édition de Noël • Cuvée artisanale numérotée
+        <span aria-hidden="true">❄</span>
+      </p>
+
+      <h1 class="hero__title">
+        Atelier de Noël <span class="hero__title-dash" aria-hidden="true">—</span>
+        <span class="hero__title-italic">Productions Artisanales</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        100&nbsp;% fait maison <span class="bullet" aria-hidden="true">•</span>
+        100&nbsp;% Bio <span class="bullet" aria-hidden="true">•</span>
+        Garanti sans huile de palme ni ingrédient louche.
+      </p>
+
+      <div class="hero__divider" aria-hidden="true">
+        <span class="hero__line"></span>
+        <svg viewBox="0 0 64 26" width="58" height="24" fill="none">
+          <path d="M28 13c-6-7-13-8-18-4 4 3 4 6 2 9 6-1 11-2 16-5z" fill="#2c6f55" stroke="#5eb08e" stroke-width="0.9"/>
+          <path d="M36 13c6-7 13-8 18-4-4 3-4 6-2 9-6-1-11-2-16-5z" fill="#2c6f55" stroke="#5eb08e" stroke-width="0.9"/>
+          <circle cx="32" cy="11.5" r="3" fill="#cf354a"/>
+          <circle cx="29" cy="16" r="2.6" fill="#b4293d"/>
+          <circle cx="35" cy="16" r="2.6" fill="#e0485e"/>
+        </svg>
+        <span class="hero__line"></span>
+      </div>
+
+      <p class="hero__hook">
+        Cliquez sur une préparation pour inspecter le dossier. Une anomalie rétro se cache quelque part sur cette page.
+      </p>
+    </header>
+
+    <!-- Grille des 4 créations -->
+    <main id="collection" class="collection" aria-label="Les 4 créations culinaires de Noël">
+      <div class="cards-grid">
+
+        <!-- Carte 1 : Praliné Feuilleté -->
+        <article class="card card--praline reveal" data-accent="gold">
+          <button type="button" class="card__trigger" data-open-product="praline" aria-haspopup="dialog" aria-controls="product-modal">
+            <span class="card__ribbon" aria-hidden="true"></span>
+            <span class="card__corners" aria-hidden="true"></span>
+
+            <!-- Filigrane de Noël : étoile dorée -->
+            <svg class="card__watermark" viewBox="0 0 80 80" width="96" height="96" fill="none" aria-hidden="true">
+              <path d="M40 6l7.5 23L71 36l-19 14 7 24-19-14.5L21 74l7-24L9 36l23.5-7z" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M40 16l4 13 13 4-13 4-4 13-4-13-13-4 13-4z" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+            </svg>
+
+            <div class="card__top">
+              <span class="card__index">
+                <span class="card__xmas-mark" aria-hidden="true">★</span>
+                Dossier 01
+              </span>
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Petit nœud de Noël sur le bocal -->
+                  <path d="M24 9c-3-4-7-3.5-6.5-.5.4 2 3.5 2 6.5.5zm0 0c3-4 7-3.5 6.5-.5-.4 2-3.5 2-6.5.5z" stroke="#cf354a" fill="#cf354a" fill-opacity="0.35"/>
+                  <rect x="14" y="10" width="20" height="5.5" rx="2"/>
+                  <path d="M16 15.5v2.5c0 2-5 3.5-5 8V36a5 5 0 0 0 5 5h16a5 5 0 0 0 5-5V26c0-4.5-5-6-5-8v-2.5"/>
+                  <path d="M11 26.5c4.5 2.5 9.5 2.5 13 0s8.5-2.5 13 0"/>
+                  <path d="M19 32.5c1.6-2.2 5.4-3.6 8.2-2.1 2.4 1.3 2.4 4.8-.2 6.6-2.6 1.7-6.4 1.3-8.1-1.2" opacity="0.92"/>
+                  <path d="M27.2 30.4c-.4-1.7.8-3.2 2.2-3.7" opacity="0.75"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="card__body">
+              <p class="card__badge">Pour elles <span class="card__badge-note">(toute tentative de prélèvement masculin sera signalée)</span></p>
+              <h2 class="card__title">Pâte à tartiner Praliné Feuilleté (Noir &amp; Lait)</h2>
+              <p class="card__pitch">
+                Noisettes torréfiées, chocolats noir &amp; lait, et crêpes dentelles pour un croustillant qui met le rayon industriel mal à l’aise.
+              </p>
+            </div>
+
+            <div class="card__footer">
+              <span class="card__meta">6–8 sem. • 15–18&nbsp;°C</span>
+              <span class="card__cta">
+                Inspecter
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+        </article>
+
+        <!-- Carte 2 : Rooibos Tarte Tatin -->
+        <article class="card card--rooibos reveal" data-accent="amber">
+          <button type="button" class="card__trigger" data-open-product="rooibos" aria-haspopup="dialog" aria-controls="product-modal">
+            <span class="card__ribbon" aria-hidden="true"></span>
+            <span class="card__corners" aria-hidden="true"></span>
+
+            <!-- Filigrane de Noël : flocon -->
+            <svg class="card__watermark" viewBox="0 0 80 80" width="96" height="96" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <path d="M40 8v64M8 40h64M17 17l46 46M63 17L17 63"/>
+                <path d="M40 18l-6-6M40 18l6-6M40 62l-6 6M40 62l6 6"/>
+                <path d="M18 40l-6-6M18 40l-6 6M62 40l6-6M62 40l6 6"/>
+              </g>
+            </svg>
+
+            <div class="card__top">
+              <span class="card__index">
+                <span class="card__xmas-mark" aria-hidden="true">❄</span>
+                Dossier 02
+              </span>
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 22h23v8a11 11 0 0 1-11 11h-1a11 11 0 0 1-11-11v-8z"/>
+                  <path d="M33 24h3.5a4.5 4.5 0 0 1 0 9H33"/>
+                  <path d="M8 41h27"/>
+                  <path d="M16 17c0-2.4 2-3.4 2-5.6s-1.5-3.2-1.5-4.4"/>
+                  <path d="M22.5 16c0-2.4 2-3.4 2-5.6S23 7.2 23 6"/>
+                  <path d="M28.5 17c0-2 1.6-2.9 1.6-4.7"/>
+                  <!-- Étoile de cannelle / flocon sur la tasse -->
+                  <path d="M21.5 27.5v8M17.5 31.5h8M18.7 28.7l5.6 5.6M24.3 28.7l-5.6 5.6" stroke="#f0d377" stroke-width="1.2" opacity="0.9"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="card__body">
+              <p class="card__badge">Pour elles <span class="card__badge-note">(version douce, zéro théine)</span></p>
+              <h2 class="card__title">Rooibos façon «&nbsp;Tarte Tatin&nbsp;»</h2>
+              <p class="card__pitch">
+                Promesse de tarte Tatin, réalité de vanille ronde et sucrée — moins un hommage pâtissier qu’un refuge thermique.
+              </p>
+            </div>
+
+            <div class="card__footer">
+              <span class="card__meta">Min. 7 min • 95&nbsp;°C</span>
+              <span class="card__cta">
+                Inspecter
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+        </article>
+
+        <!-- Carte 3 : Gomasio -->
+        <article class="card card--gomasio reveal" data-accent="pine">
+          <button type="button" class="card__trigger" data-open-product="gomasio" aria-haspopup="dialog" aria-controls="product-modal">
+            <span class="card__ribbon" aria-hidden="true"></span>
+            <span class="card__corners" aria-hidden="true"></span>
+
+            <!-- Filigrane de Noël : sapin -->
+            <svg class="card__watermark" viewBox="0 0 80 80" width="96" height="96" fill="none" aria-hidden="true">
+              <path d="M40 9l14 19h-8l16 20H51l18 20H11l18-20H18l16-20h-8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <rect x="35" y="68" width="10" height="7" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+
+            <div class="card__top">
+              <span class="card__index">
+                <span class="card__xmas-mark card__xmas-mark--pine" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" width="12" height="12" fill="currentColor"><path d="M7 1l3.2 4.2H8.4L11.5 9H8.8L12 12.2H2L5.2 9H2.5l3.1-3.8H3.8z"/></svg>
+                </span>
+                Dossier 03
+              </span>
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 26c0 8.5 6.8 14 15 14s15-5.5 15-14H9z"/>
+                  <path d="M13 40h22"/>
+                  <path d="M27 25L37 11"/>
+                  <path d="M35.5 10l3 2.2"/>
+                  <!-- Petit brin de sapin doré -->
+                  <path d="M14 21l4-5 4 5h-8z" stroke="#4ea682" fill="#4ea682" fill-opacity="0.35"/>
+                  <circle cx="22.5" cy="18.5" r="1.1" fill="currentColor" stroke="none"/>
+                  <circle cx="25.5" cy="21.5" r="0.9" fill="currentColor" stroke="none"/>
+                  <circle cx="19.5" cy="13.5" r="0.9" fill="currentColor" stroke="none" opacity="0.7"/>
+                  <path d="M13 26c2.5 4.2 6.8 6.4 11 6.4" opacity="0.6"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="card__body">
+              <p class="card__badge">Pour eux <span class="card__badge-note">(la fin du «&nbsp;j’ai juste mis du sel&nbsp;»)</span></p>
+              <h2 class="card__title">Gomasio Sésame Noir &amp; Noisettes Torréfiées</h2>
+              <p class="card__pitch">
+                Condiment japonais détourné à la noisette : moins de sel, plus de caractère et une finition noire instantanément maîtrisée.
+              </p>
+            </div>
+
+            <div class="card__footer">
+              <span class="card__meta">Condiment sec • Finition</span>
+              <span class="card__cta">
+                Inspecter
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+        </article>
+
+        <!-- Carte 4 : Vinaigres de Cidre Infusés (Double fiche) -->
+        <article class="card card--vinaigres reveal" data-accent="duo">
+          <button type="button" class="card__trigger" data-open-product="vinaigres" aria-haspopup="dialog" aria-controls="product-modal">
+            <span class="card__ribbon" aria-hidden="true"></span>
+            <span class="card__corners" aria-hidden="true"></span>
+
+            <!-- Filigrane de Noël : couronne de houx -->
+            <svg class="card__watermark card__watermark--ruby" viewBox="0 0 80 80" width="96" height="96" fill="none" aria-hidden="true">
+              <circle cx="40" cy="40" r="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="40" cy="40" r="16" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+              <circle cx="40" cy="18" r="3" fill="currentColor" opacity="0.6"/>
+              <circle cx="35" cy="21" r="2.2" fill="currentColor" opacity="0.45"/>
+              <circle cx="45" cy="21" r="2.2" fill="currentColor" opacity="0.45"/>
+            </svg>
+
+            <div class="card__top">
+              <span class="card__index">
+                <span class="card__xmas-mark card__xmas-mark--ruby" aria-hidden="true">
+                  <svg viewBox="0 0 18 12" width="15" height="11" fill="none">
+                    <path d="M8 6C5 2.5 2 2 1 4c1.5 1.5 1.5 3 0 4.5 2.5-.5 5-1 7-2.5zM10 6c3-3.5 6-4 7-2-1.5 1.5-1.5 3 0 4.5-2.5-.5-5-1-7-2.5z" fill="#3b8768"/>
+                    <circle cx="9" cy="6.2" r="2" fill="#e0485e"/>
+                  </svg>
+                </span>
+                Dossier 04
+                <span class="card__index-pill">2 fiches</span>
+              </span>
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Flacon gauche (Figue & Romarin) -->
+                  <path d="M15 9h5v6l4 5v17a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3V20l4-5V9z"/>
+                  <path d="M11 26h13" opacity="0.65"/>
+                  <path d="M14 9h7"/>
+                  <!-- Flacon droit (Hibiscus & Miel) -->
+                  <path d="M29 12h5v5l3.5 4.5V37a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V21.5L29 17v-5z" stroke="#df647b"/>
+                  <path d="M25.5 28h12" stroke="#df647b" opacity="0.8"/>
+                  <path d="M28 12h7" stroke="#df647b"/>
+                  <!-- Petite baie de houx entre les flacons -->
+                  <circle cx="24" cy="14" r="1.8" fill="#cf354a" stroke="none"/>
+                  <circle cx="31.5" cy="33.5" r="2" fill="#df647b" fill-opacity="0.5" stroke="none"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="card__body">
+              <p class="card__badge">Pour eux <span class="card__badge-note">(deux salles, deux ambiances)</span></p>
+              <h2 class="card__title">Les Vinaigres de Cidre Infusés</h2>
+              <p class="card__pitch">
+                Deux cuvées d’hiver réunies en un seul dossier : Figue &amp; Romarin d’un côté, Hibiscus &amp; Miel d’acacia de l’autre.
+              </p>
+            </div>
+
+            <div class="card__footer">
+              <span class="card__meta duo-dots">
+                <span class="dot-pine" aria-hidden="true"></span> Figue
+                <span class="dot-sep" aria-hidden="true">/</span>
+                <span class="dot-ruby" aria-hidden="true"></span> Hibiscus
+              </span>
+              <span class="card__cta">
+                Inspecter
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Paysage nocturne de sapins enneigés au-dessus du pied de page -->
+    <div class="forest-horizon" aria-hidden="true">
+      <svg viewBox="0 0 1000 84" preserveAspectRatio="xMidYMax slice" fill="none">
+        <!-- Étoiles fines au-dessus des sapins -->
+        <circle cx="95" cy="20" r="1.2" fill="#f3d471" opacity="0.6"/>
+        <circle cx="240" cy="14" r="1.6" fill="#f3d471" opacity="0.8"/>
+        <circle cx="410" cy="24" r="1.1" fill="#f2efe9" opacity="0.5"/>
+        <circle cx="585" cy="16" r="1.8" fill="#f3d471" opacity="0.75"/>
+        <circle cx="765" cy="22" r="1.2" fill="#f2efe9" opacity="0.55"/>
+        <circle cx="910" cy="12" r="1.5" fill="#f3d471" opacity="0.7"/>
+
+        <!-- Ligne de colline enneigée -->
+        <path d="M0 84V70 Q250 56 500 68 Q750 80 1000 64V84H0z" fill="#132520" stroke="rgba(212,175,55,0.22)" stroke-width="1"/>
+
+        <!-- Sapins minimalistes (gauche) -->
+        <path d="M62 72l12-20h-6l14-20h-6l14-18 14 18h-6l14 20h-6l12 20H62z" fill="#1a3b30"/>
+        <path d="M138 71l9-15h-5l11-16h-5l10-14 10 14h-5l11 16h-5l9 15h-50z" fill="#163228"/>
+        <path d="M210 68l7-11h-4l8-11h-4l7-10 7 10h-4l8 11h-4l7 11h-38z" fill="#1e4437"/>
+
+        <!-- Sapin central avec étoile dorée discrète -->
+        <path d="M472 69l12-19h-6l14-19h-5l13-17 13 17h-5l14 19h-6l12 19h-56z" fill="#1c4134"/>
+        <path d="M500 5l1.6 4.8L506.5 11.4l-4.9 1.6L500 17.8l-1.6-4.8-4.9-1.6 4.9-1.6z" fill="#f3d471"/>
+        <circle cx="493" cy="36" r="2" fill="#d94358"/>
+        <circle cx="508" cy="48" r="2" fill="#f3d471"/>
+        <circle cx="490" cy="56" r="1.8" fill="#46b689"/>
+
+        <!-- Sapins minimalistes (droite) -->
+        <path d="M748 73l8-13h-4l9-12h-4l8-11 8 11h-4l9 12h-4l8 13h-42z" fill="#18362c"/>
+        <path d="M826 71l10-16h-5l12-17h-5l11-15 11 15h-5l12 17h-5l10 16h-56z" fill="#1d4235"/>
+        <path d="M902 68l9-15h-4l10-15h-5l10-14 10 14h-5l10 15h-4l9 15h-50z" fill="#163228"/>
+      </svg>
+    </div>
+
+    <!-- Pied de page festif + déclencheur discret Easter Egg -->
+    <footer class="site-footer">
+      <div class="site-footer__line" aria-hidden="true"></div>
+      <div class="site-footer__content">
+        <p class="site-footer__wishes">Joyeuses Fêtes de fin d’année</p>
+        <p class="site-footer__credits">
+          Atelier de Noël • Productions artisanales 100&nbsp;% maison &amp; 100&nbsp;% Bio
+        </p>
+        <button
+          type="button"
+          class="anomaly-trigger"
+          id="open-game-btn"
+          aria-haspopup="dialog"
+          aria-controls="game-modal"
+        >
+          <svg class="anomaly-trigger__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          </svg>
+          <span>Protocole d'urgence activé : ne pas cliquer ici</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modale Fiche Produit (accessible, focus trap, onglets pour Carte 4) -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" id="product-modal-dialog" tabindex="-1">
+      <span class="modal__ribbon" aria-hidden="true"></span>
+      <span class="modal__corners" aria-hidden="true"></span>
+      <button type="button" class="modal__close" data-close-modal aria-label="Fermer le dossier">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <div class="modal__header">
+        <div class="modal__meta-row">
+          <span class="modal__index" id="modal-index">Dossier 01</span>
+          <span class="modal__bio-tag">100&nbsp;% Bio</span>
+        </div>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <p class="modal__badge" id="modal-badge"></p>
+      </div>
+
+      <!-- Sélecteur d'onglets (affiché uniquement pour les Vinaigres) -->
+      <div class="modal__tabs" id="modal-tabs" role="tablist" aria-label="Variantes des vinaigres de cidre infusés" hidden></div>
+
+      <!-- Contenu dynamique de la fiche -->
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modale Easter Egg — Space Invader de Noël -->
+  <div class="modal modal--game" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title" aria-hidden="true">
+    <div class="modal__backdrop" data-close-game></div>
+    <div class="modal__dialog modal__dialog--game" id="game-modal-dialog" tabindex="-1">
+      <span class="modal__ribbon" aria-hidden="true"></span>
+      <span class="modal__corners" aria-hidden="true"></span>
+      <button type="button" class="modal__close" data-close-game aria-label="Fermer le mini-jeu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <div class="game-header">
+        <div class="game-header__eyebrow">
+          <span class="game-status-dot" aria-hidden="true"></span>
+          Anomalie rétro détectée • Protocole Flocon
+        </div>
+        <h2 class="game-title" id="game-title">Space Invader de Noël</h2>
+        <p class="game-intro">
+          Alerte&nbsp;: les Grinchs tentent de dérober les bocaux. Déplacez le Père Noël (flèches / tactile) et lancez des boules de neige (Espace / tap) pour sécuriser la livraison.
+        </p>
+      </div>
+
+      <div class="game-hud" aria-live="polite">
+        <div class="game-hud__stat">
+          <span class="game-hud__label">Score</span>
+          <span class="game-hud__value" id="game-score">0</span>
+        </div>
+        <div class="game-hud__stat">
+          <span class="game-hud__label">Record</span>
+          <span class="game-hud__value" id="game-best">0</span>
+        </div>
+        <div class="game-hud__stat">
+          <span class="game-hud__label">Vague</span>
+          <span class="game-hud__value" id="game-wave">1</span>
+        </div>
+        <div class="game-hud__stat">
+          <span class="game-hud__label">Vies</span>
+          <span class="game-hud__value game-hud__lives" id="game-lives" aria-label="3 vies">♥♥♥</span>
+        </div>
+      </div>
+
+      <div class="game-stage">
+        <canvas
+          id="game-canvas"
+          width="640"
+          height="420"
+          aria-label="Zone de jeu Space Invader de Noël"
+        ></canvas>
+
+        <div class="game-overlay" id="game-overlay">
+          <p class="game-overlay__kicker" id="game-overlay-kicker">Livraison en péril</p>
+          <p class="game-overlay__title" id="game-overlay-title">Défendez les bocaux Bio</p>
+          <p class="game-overlay__text" id="game-overlay-text">
+            Flèches / A–D (ou Q–D) pour bouger • Espace / tap pour lancer une boule de neige.
+          </p>
+          <button type="button" class="btn-festive" id="game-start-btn">Lancer la défense</button>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <div class="game-touch" aria-label="Contrôles tactiles">
+          <button type="button" class="touch-btn" id="touch-left" aria-label="Déplacer le Père Noël à gauche">←</button>
+          <button type="button" class="touch-btn touch-btn--fire" id="touch-fire" aria-label="Lancer une boule de neige">Boule de neige</button>
+          <button type="button" class="touch-btn" id="touch-right" aria-label="Déplacer le Père Noël à droite">→</button>
+        </div>
+
+        <div class="game-actions">
+          <button type="button" class="game-action-btn" id="game-mute-btn" aria-pressed="false">
+            <span id="game-mute-label">Son : Coupé</span>
+          </button>
+          <button type="button" class="game-action-btn" id="game-restart-btn">Rejouer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
